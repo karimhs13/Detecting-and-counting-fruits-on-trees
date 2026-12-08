@@ -28,6 +28,14 @@ La carpeta de entrada contiene `images/` e `images.json`:
 
 La salida es una lista de detecciones con `image_id`, `category_id` (1 naranja, 2 manzana, 3 pera, 4 limón), `score` y `segmentation` (COCO RLE comprimido).
 
+## Limitaciones
+
+- **Hardware objetivo modesto**: el pipeline está pensado para una GPU de gama media. Procesa 200 fotos en menos de 20 minutos en una RTX 2060 con 4 núcleos de CPU. Por eso se descartaron opciones más precisas pero más lentas, como combinar YOLO11l y YOLO11m (52,62 AP, unos 24 min).
+- **Validación optimista**: las 40 fotos de validación comparten árboles con el entrenamiento, así que el AP en fotos de árboles nuevos será menor.
+- **Cuatro especies**: solo naranja, manzana, pera y limón.
+- **Una especie por árbol**: el voto de especie asume que cada foto muestra un único tipo de fruto; con `--no-vote` se desactiva.
+- **Solo 2D**: cada foto se procesa por separado, así que un fruto visible en varias fotos del mismo árbol se cuenta varias veces. El conteo a partir de varias vistas (versión 3D) está en desarrollo.
+
 ## Estructura
 
 - `main.py`: línea de órdenes.
@@ -39,3 +47,7 @@ La salida es una lista de detecciones con `image_id`, `category_id` (1 naranja, 
 ## Créditos
 
 [Ultralytics YOLO11](https://github.com/ultralytics/ultralytics) (AGPL-3.0), ConvNeXt-tiny de [torchvision](https://pytorch.org/vision/stable/models/convnext.html) y [pycocotools](https://github.com/ppwwyyxx/cocoapi).
+
+## Licencia
+
+[AGPL-3.0](LICENSE), la misma que Ultralytics YOLO11, del que dependen el código y los pesos.
