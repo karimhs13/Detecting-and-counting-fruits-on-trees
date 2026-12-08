@@ -1,0 +1,12 @@
+# PyTorch with CUDA 12.6 on Linux.
+# The default PyPI build uses CUDA 13, which needs NVIDIA driver >= 580; cu126 works with older drivers.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126; sys_platform == "linux"
+torchvision==0.29.1+cu126; sys_platform == "linux"
+torch==2.14.1; sys_platform != "linux"
+torchvision==0.29.1; sys_platform != "linux"
+ultralytics==8.4.216
+numpy==2.5.5
+opencv-python==5.1.0.95
+pillow==13.0.0
+pycocotools==2.0.11
